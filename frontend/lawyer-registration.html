@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Try the LawGlance lawyer registration demo.">
+  <title>Register as a Lawyer — LawGlance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="lawyer-registration">
+  <div data-site-header></div>
+
+  <main class="registration-main">
+    <section class="registration-hero">
+      <div class="wrap">
+        <p class="eyebrow">For legal professionals</p>
+        <h1>Register as a Lawyer</h1>
+        <p class="section-lede">
+          Submit a sample registration request to see the API response. This demo does not
+          create a real profile or verify credentials.
+        </p>
+
+        <div class="registration-notice" role="note">
+          <strong>FAKE / DEMO — DO NOT ENTER REAL PERSONAL DETAILS</strong>
+          <p>
+            The mock API does not verify or save submissions. Use sample information only;
+            do not submit a real email address or bar enrolment number.
+          </p>
+        </div>
+
+        <div class="registration-layout">
+          <section class="registration-card" aria-labelledby="registration-heading">
+            <div class="registration-card-heading">
+              <div>
+                <p class="label">FAKE / DEMO form</p>
+                <h2 id="registration-heading">Sample details</h2>
+              </div>
+              <span class="registration-badge">NOT VERIFIED</span>
+            </div>
+
+            <form id="lawyer-registration-form" class="registration-form">
+              <fieldset id="registration-fields">
+                <legend class="visually-hidden">Sample lawyer details</legend>
+                <div class="registration-field">
+                  <label for="lawyer-name">Name</label>
+                  <input id="lawyer-name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="registration-field">
+                  <label for="lawyer-email">Email</label>
+                  <input id="lawyer-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="registration-field">
+                  <label for="lawyer-city">City</label>
+                  <input id="lawyer-city" name="city" type="text" autocomplete="address-level2" required>
+                </div>
+                <div class="registration-field">
+                  <label for="lawyer-practice-area">Practice area</label>
+                  <input id="lawyer-practice-area" name="practice_area" type="text" required>
+                </div>
+                <div class="registration-field registration-field-full">
+                  <label for="lawyer-enrolment">Bar enrolment number</label>
+                  <input id="lawyer-enrolment" name="bar_enrolment_no" type="text" required>
+                </div>
+              </fieldset>
+              <div class="registration-actions">
+                <button class="btn btn-primary" id="submit-registration" type="submit">Send demo request</button>
+                <button class="btn btn-outline" type="reset">Clear form</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="registration-response" aria-labelledby="registration-response-heading">
+            <p class="eyebrow">API response</p>
+            <h2 id="registration-response-heading">Request status</h2>
+            <div id="registration-result" class="registration-result" aria-live="polite" aria-busy="false">
+              <div class="registration-state">
+                <h3>No demo request yet</h3>
+                <p>Complete the sample form to see a clearly labelled placeholder response.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom">
+      <p class="fine-print">FAKE / DEMO only. The API response is not a real lawyer registration or credential verification.</p>
+    </div>
+  </footer>
+
+  <script src="header.js"></script>
+  <script src="api.js"></script>
+  <script src="lawyer-registration.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search the clearly labelled LawGlance demo records.">
+  <title>Research — LawGlance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="research">
+  <div data-site-header></div>
+
+  <main>
+    <section class="research-hero">
+      <div class="wrap">
+        <p class="eyebrow">Research / Search</p>
+        <h1>Search legal records</h1>
+        <p class="section-lede">
+          Search the demo index by keyword, record type, or year. Open a result to inspect
+          its placeholder details.
+        </p>
+        <div class="catalog-notice" role="note">
+          <strong>FAKE / DEMO DATA</strong>
+          <span>These sample records are not real laws, judgments, citations, or legal advice.</span>
+        </div>
+
+        <form class="catalog-search" id="research-search-form">
+          <div class="catalog-field">
+            <label for="research-query">Search terms</label>
+            <input id="research-query" name="q" type="search" placeholder="Enter keywords">
+          </div>
+          <div class="catalog-field">
+            <label for="research-kind">Record type</label>
+            <select id="research-kind" name="kind">
+              <option value="">All types</option>
+              <option value="act">Act</option>
+              <option value="case">Case</option>
+            </select>
+          </div>
+          <div class="catalog-field">
+            <label for="research-year">Year</label>
+            <input id="research-year" name="year" type="number" min="0" step="1" placeholder="Optional">
+          </div>
+          <div class="catalog-search-actions">
+            <button class="btn btn-primary" type="submit">Search</button>
+            <button class="btn btn-outline" type="reset">Clear</button>
+          </div>
+          <p class="catalog-help">The fake demo records use year 0; no real publication years are supplied.</p>
+        </form>
+
+        <div class="research-suggestions">
+          <p class="label">Try a demo search</p>
+          <div class="chip-row">
+            <button class="chip" type="button" data-query="FAKE DEMO">FAKE DEMO</button>
+            <button class="chip" type="button" data-query="case record">case record</button>
+            <button class="chip" type="button" data-query="Act record">Act record</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt research-results-section" aria-labelledby="research-results-heading">
+      <div class="wrap">
+        <div class="catalog-results-heading">
+          <h2 id="research-results-heading">Search results</h2>
+          <p class="label" id="research-result-count" role="status" aria-live="polite"></p>
+        </div>
+        <div class="catalog-results" id="research-results" aria-live="polite" aria-busy="true">
+          <div class="catalog-state">Loading FAKE / DEMO search results…</div>
+        </div>
+        <section class="catalog-details" id="research-details" aria-live="polite" hidden></section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom">
+      <p class="fine-print">FAKE / DEMO search only. Verify any real legal question with a qualified source.</p>
+    </div>
+  </footer>
+
+  <script src="header.js"></script>
+  <script src="api.js"></script>
+  <script src="research.js"></script>
+</body>
+</html>

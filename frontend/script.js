@@ -1,35 +1,9 @@
-/* =====================================================================
-   LawGlance — front-end interactions only.
-   Nothing here calls a backend yet — see the "BACKEND INTEGRATION
-   POINTS" section at the bottom for exactly where to wire things up.
-   ===================================================================== */
-
 document.addEventListener('DOMContentLoaded', () => {
-  initMobileNav();
   initActionButtons();
   initChips();
+  initStatsWidgets();
 });
 
-/* ---------------------------------------------------------------------
-   Mobile nav: shows/hides the nav links on small screens.
-   --------------------------------------------------------------------- */
-function initMobileNav() {
-  const toggle = document.getElementById('nav-toggle');
-  const nav = document.getElementById('main-nav');
-  if (!toggle || !nav) return;
-
-  toggle.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', String(isOpen));
-  });
-}
-
-/* ---------------------------------------------------------------------
-   Primary call-to-action buttons (Ask the assistant, Open research,
-   Browse the catalog, Agreement Intelligence, Register as lawyer...).
-   Right now they just log to the console — wire these to real
-   navigation / modals / API calls once the backend is ready.
-   --------------------------------------------------------------------- */
 function initActionButtons() {
   document.querySelectorAll('[data-action]').forEach((el) => {
     el.addEventListener('click', (event) => {
@@ -42,35 +16,25 @@ function initActionButtons() {
 function handleAction(action, event) {
   switch (action) {
     case 'ask-assistant':
-      // TODO: open the chat view / route to the assistant page.
-      console.log('Ask the assistant clicked');
+      window.location.href = 'chat.html';
       break;
     case 'open-research':
-      // TODO: route to the research / search view.
-      console.log('Open research clicked');
+      window.location.href = 'research.html';
       break;
     case 'browse-corpus':
-      // TODO: route to the catalog / browse view.
-      console.log('Browse corpus clicked');
+      window.location.href = 'browse.html';
       break;
     case 'open-agreement-intelligence':
-      // TODO: route to Agreement Intelligence (likely behind auth).
-      console.log('Open Agreement Intelligence clicked');
+      window.location.href = 'agreement.html';
       break;
     case 'register-lawyer':
-      // TODO: route to the lawyer registration flow.
-      console.log('Register as Lawyer clicked');
+      window.location.href = 'lawyer-registration.html';
       break;
     default:
       console.log('Unhandled action:', action);
   }
 }
 
-/* ---------------------------------------------------------------------
-   "Try one of these" example-query chips on the research section.
-   Right now they just log the query text — wire this to actually
-   populate and submit the research search box once it exists.
-   --------------------------------------------------------------------- */
 function initChips() {
   document.querySelectorAll('.chip:not(.chip-static)').forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -81,34 +45,63 @@ function initChips() {
   });
 }
 
-/* =====================================================================
-   BACKEND INTEGRATION POINTS
-   =====================================================================
-   This page is intentionally backend-agnostic. When you're ready to
-   wire it up to your Python side, these are the places to touch:
+function initStatsWidgets() {
+  document.querySelectorAll('[data-stats-widget]').forEach((statsBlock) => {
+    const statsStatus = statsBlock.querySelector('[data-stats-status]');
+    const casesCount = statsBlock.querySelector('[data-stat-cases]');
+    const actsCount = statsBlock.querySelector('[data-stat-acts]');
+    let requestId = 0;
 
-   1. Nav links & CTA buttons (data-action="...") in handleAction()
-      above — replace each console.log with either:
-        - a route change (if this becomes a multi-page/SPA app), or
-        - a fetch() call to your API, e.g.:
+    if (!statsStatus || !casesCount || !actsCount) return;
 
-          async function askAssistant(question) {
-            const res = await fetch('/api/chat', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ question })
-            });
-            return res.json();
-          }
+    statsStatus.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('[data-retry-stats]')) {
+        loadStats();
+      }
+    });
 
-   2. Stats row (5,168 judgments / 9 Acts / 4,807 summaries) is static
-      HTML in index.html — fetch these from your corpus metadata
-      endpoint instead and populate them on load.
+    async function loadStats() {
+      const currentRequestId = ++requestId;
+      statsBlock.setAttribute('aria-busy', 'true');
+      casesCount.textContent = '—';
+      actsCount.textContent = '—';
+      statsStatus.classList.remove('is-empty', 'is-error');
+      statsStatus.textContent = 'Loading FAKE / DEMO counts…';
 
-   3. "Try one of these" chips — once you have a search box, submitting
-      a chip's text should run the same request as typing it manually.
+      try {
+        const stats = await window.LawGlanceApi.getStats();
+        if (currentRequestId !== requestId) return;
+        if (!Number.isInteger(stats.acts) || stats.acts < 0
+          || !Number.isInteger(stats.cases) || stats.cases < 0) {
+          throw new Error('The API returned invalid demo counts.');
+        }
 
-   4. Agreement Intelligence upload flow isn't built yet on this page
-      (the current section is just the pitch/explainer) — that will
-      need its own upload form + progress UI wired to your backend.
-   ===================================================================== */
+        casesCount.textContent = new Intl.NumberFormat().format(stats.cases);
+        actsCount.textContent = new Intl.NumberFormat().format(stats.acts);
+        if (stats.cases === 0 && stats.acts === 0) {
+          statsStatus.classList.add('is-empty');
+          statsStatus.textContent = 'No FAKE / DEMO records are available yet.';
+        } else {
+          statsStatus.textContent = 'Counts represent FAKE / DEMO records only.';
+        }
+      } catch (error) {
+        if (currentRequestId !== requestId) return;
+        statsStatus.classList.add('is-error');
+
+        const message = document.createElement('span');
+        message.setAttribute('role', 'alert');
+        message.textContent = `Could not load demo counts: ${error.message}`;
+        const retryButton = document.createElement('button');
+        retryButton.className = 'btn btn-outline btn-sm';
+        retryButton.type = 'button';
+        retryButton.dataset.retryStats = '';
+        retryButton.textContent = 'Retry';
+        statsStatus.replaceChildren(message, retryButton);
+      } finally {
+        if (currentRequestId === requestId) statsBlock.setAttribute('aria-busy', 'false');
+      }
+    }
+
+    loadStats();
+  });
+}

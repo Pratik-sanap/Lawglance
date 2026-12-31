@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse the clearly labelled LawGlance demo catalog.">
+  <title>Browse the Catalog — LawGlance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="browse">
+  <div data-site-header></div>
+
+  <main class="catalog-main">
+    <section class="catalog-hero">
+      <div class="wrap">
+        <p class="eyebrow">Browse the catalog</p>
+        <h1>Explore the demo records</h1>
+        <p class="section-lede">
+          Search and inspect sample catalog entries. This mock API has no real laws,
+          judgments, citations, or indexed corpus.
+        </p>
+        <div class="catalog-notice" role="note">
+          <strong>FAKE / DEMO DATA</strong>
+          <span>These records are placeholders only and are not legal sources or advice.</span>
+        </div>
+
+        <div class="catalog-stats-block" id="catalog-stats" aria-busy="true">
+          <dl class="stat-row catalog-stats">
+            <div><dt id="stat-cases">—</dt><dd>FAKE demo case records</dd></div>
+            <div><dt id="stat-acts">—</dt><dd>FAKE demo Act records</dd></div>
+          </dl>
+          <div class="catalog-state-slot" id="stats-status" role="status" aria-live="polite">
+            Loading demo counts…
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt catalog-content" aria-labelledby="catalog-heading">
+      <div class="wrap">
+        <h2 id="catalog-heading">Catalog</h2>
+        <p class="section-lede">Search placeholder records by text, type, or demo year.</p>
+
+        <form class="catalog-search" id="catalog-search-form">
+          <div class="catalog-field">
+            <label for="catalog-query">Search records</label>
+            <input id="catalog-query" name="q" type="search" placeholder="Try “case” or “Act”">
+          </div>
+          <div class="catalog-field">
+            <label for="catalog-kind">Record type</label>
+            <select id="catalog-kind" name="kind">
+              <option value="">All types</option>
+              <option value="act">Act</option>
+              <option value="case">Case</option>
+            </select>
+          </div>
+          <div class="catalog-field">
+            <label for="catalog-year">Year</label>
+            <input id="catalog-year" name="year" type="number" min="0" step="1" placeholder="Optional">
+          </div>
+          <div class="catalog-search-actions">
+            <button class="btn btn-primary" type="submit">Search</button>
+            <button class="btn btn-outline" type="reset">Clear</button>
+          </div>
+          <p class="catalog-help">Demo records use year 0; no real publication years are supplied.</p>
+        </form>
+
+        <div class="catalog-results-heading">
+          <h2>Results</h2>
+          <p class="label" id="result-count" aria-live="polite"></p>
+        </div>
+        <div class="catalog-results" id="catalog-results" aria-live="polite" aria-busy="true">
+          <div class="catalog-state">Loading FAKE / DEMO records…</div>
+        </div>
+        <section class="catalog-details" id="catalog-details" aria-live="polite" hidden></section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom">
+      <p class="fine-print">FAKE / DEMO catalog. No real legal documents are provided.</p>
+    </div>
+  </footer>
+
+  <script src="header.js"></script>
+  <script src="api.js"></script>
+  <script src="browse.js"></script>
+</body>
+</html>

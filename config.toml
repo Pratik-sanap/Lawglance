@@ -1,0 +1,8 @@
+# Base theme. Change these 5 colors to re-theme the whole app.
+[theme]
+base = "dark"
+primaryColor = "#C9A24B"              # accent (buttons, links, focus ring)
+backgroundColor = "#0B1220"           # page background
+secondaryBackgroundColor = "#131C2E"  # sidebar, cards, chat bubbles
+textColor = "#E8EAF0"
+font = "sans serif"

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Try the clearly labelled LawGlance chat demo.">
+  <title>Ask the Assistant — LawGlance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="chat">
+  <div data-site-header></div>
+
+  <main class="chat-main">
+    <section class="chat-hero">
+      <div class="wrap">
+        <p class="eyebrow">Ask the assistant</p>
+        <h1>Ask a legal question</h1>
+        <p class="section-lede">
+          Try the chat interface. This backend is a mock and does not answer legal questions.
+        </p>
+        <div class="catalog-notice" role="note">
+          <strong>FAKE / DEMO DATA</strong>
+          <span>Responses and citations are placeholders, not legal information or advice.</span>
+        </div>
+
+        <section class="chat-panel" aria-label="LawGlance assistant chat">
+          <div class="chat-panel-header">
+            <div>
+              <p class="label">Conversation</p>
+              <p class="chat-panel-title">FAKE / DEMO session</p>
+            </div>
+            <button class="btn btn-outline btn-sm" id="new-chat" type="button">New chat</button>
+          </div>
+
+          <div class="chat-transcript" id="chat-transcript" role="log" aria-live="polite" aria-relevant="additions text">
+            <div class="chat-empty" id="chat-empty">
+              <h2>Start with a demo prompt</h2>
+              <p>The mock API returns a labelled placeholder response for every question.</p>
+              <div class="chat-prompt-list">
+                <button class="chip" type="button" data-prompt="What can this demo do?">What can this demo do?</button>
+                <button class="chip" type="button" data-prompt="Show me a sample response.">Show me a sample response.</button>
+              </div>
+            </div>
+          </div>
+
+          <form class="chat-composer" id="chat-form">
+            <label for="chat-question">Your question</label>
+            <div class="chat-composer-row">
+              <textarea id="chat-question" name="question" rows="2" placeholder="Type a question…" required></textarea>
+              <button class="btn btn-primary" id="send-question" type="submit">Send</button>
+            </div>
+            <p class="chat-status" id="chat-status" role="status" aria-live="polite">
+              Demo only. Do not rely on this response for legal decisions.
+            </p>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom">
+      <p class="fine-print">FAKE / DEMO chat only. No real legal answer or source is provided.</p>
+    </div>
+  </footer>
+
+  <script src="header.js"></script>
+  <script src="api.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>

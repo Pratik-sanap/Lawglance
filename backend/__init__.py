@@ -1,0 +1,1 @@
+"""LawGlance backend package."""
